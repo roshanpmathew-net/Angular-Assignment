@@ -1,0 +1,47 @@
+@reference "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+.navbar {
+  @apply border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 p-4 flex flex-row justify-between transition-colors duration-300;
+}
+
+.navbar-left {
+  @apply flex flex-row gap-8;
+}
+
+.nav-links {
+  @apply flex flex-row gap-6 pt-1;
+}
+
+.nav-item {
+  @apply relative cursor-pointer;
+}
+
+.nav-link {
+  @apply text-gray-500 hover:text-gray-700 transition-colors duration-300 dark:text-zinc-400 dark:hover:text-zinc-200;
+}
+
+.nav-underline {
+  @apply absolute left-0 -bottom-1 h-0.5 w-full origin-center scale-x-0 bg-blue-900 dark:bg-blue-400 transition-transform duration-300 ease-out group-hover:scale-x-100;
+}
+
+.nav-item-active {
+  @apply text-violet-800! font-semibold underline underline-offset-10 dark:text-violet-400!;
+}
+
+.nav-icon-btn {
+  @apply flex items-center justify-center p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors cursor-pointer;
+}
+
+.nav-icon {
+  @apply w-5 h-5 text-violet-800! cursor-pointer dark:text-violet-400!;
+}
+
+.logo {
+  @apply text-violet-800! font-bold text-2xl dark:text-violet-400!;
+}
+
+.navbar-right {
+  @apply flex flex-row gap-6 items-center;
+}

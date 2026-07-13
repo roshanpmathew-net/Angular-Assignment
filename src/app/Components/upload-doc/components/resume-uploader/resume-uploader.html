@@ -1,0 +1,73 @@
+<div class="bg-white dark:bg-zinc-900 border border-gray-400 dark:border-zinc-800 rounded-2xl p-6 shadow-sm w-full transition-colors duration-300">
+  <div class="flex flex-row gap-6 h-125">
+    <div class="w-1/2 flex flex-col">
+      <div class="flex items-center gap-3 mb-6">
+        <svg lucideFileText class="w-5 h-5 text-violet-700 dark:text-violet-400"></svg>
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">1. Upload Resume</h2>
+      </div>
+
+      <div
+        class="flex-1 border-2 border-dashed border-gray-300 dark:border-zinc-700 rounded-xl px-6 flex flex-col items-center justify-center text-center transition-all duration-200 hover:border-violet-500 hover:bg-violet-50 dark:hover:bg-violet-950/20"
+        (dragover)="ondragover($event)"
+        (dragleave)="ondragleave($event)"
+        (drop)="ondrop($event)"
+      >
+        <div class="w-16 h-16 rounded-full bg-violet-100 dark:bg-violet-950/40 flex items-center justify-center mb-4">
+          <svg lucideCloudUpload class="w-8 h-8 text-violet-700 dark:text-violet-400"></svg>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-1">Drag & drop your resume here</h3>
+
+        <p class="text-sm text-gray-500 dark:text-zinc-400 mb-6">
+          Supported formats:
+          <span class="font-medium">PDF, DOCX</span>
+          (Max 5MB)
+        </p>
+
+        <button
+          type="button"
+          (click)="fileInput.click()"
+          class="flex items-center cursor-pointer gap-2 px-5 py-2.5 rounded-full bg-violet-700 hover:bg-violet-850 dark:bg-violet-650 dark:hover:bg-violet-700 text-white font-medium shadow transition text-sm"
+        >
+          <svg lucidePaperclip class="w-4 h-4"></svg>
+
+          Browse File
+        </button>
+
+        <input
+          #fileInput
+          hidden
+          type="file"
+          accept=".pdf,.doc,.docx"
+          (change)="onFileSelect($event)"
+        />
+
+        @if (selectedFile) {
+          <p class="mt-4 text-xs text-green-600 dark:text-green-400 font-medium truncate max-w-full">
+            {{ selectedFile.name }}
+          </p>
+        }
+      </div>
+    </div>
+
+    <div class="w-1/2 flex flex-col">
+      <div class="flex items-center gap-3 mb-6">
+        <svg lucideEye class="w-5 h-5 text-violet-700 dark:text-violet-400"></svg>
+
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">2. Preview of uploaded resume</h2>
+      </div>
+      <div class="flex-1 bg-gray-50 dark:bg-zinc-950/30 border border-transparent dark:border-zinc-800/80 rounded-xl overflow-hidden flex flex-col">
+        @if (selectedFile) {
+          <app-resume-preview
+            [file]="selectedFile"
+            class="w-full h-full min-h-0 block"
+          ></app-resume-preview>
+        } @else {
+          <div class="flex items-center justify-center w-full h-full text-gray-400 dark:text-zinc-550 text-sm">
+            No File selected
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+.resume-preview span {
+  color: black !important ;
+}
+
+.resume-preview-dark span {
+  color: white !important ;
+}
+
+
+.resume-preview .matched {
+  background-color: #166534 !important;
+  color: white !important;
+  border-radius: 2px !important;
+}
+
+.resume-preview .missing {
+  background: #991b1b !important;
+  color: white !important;
+  border-radius: 2px !important;
+}
+
+.resume-preview-dark .matched {
+  background-color: #166534 !important;
+  color: white !important;
+  border-radius: 2px !important;
+}
+
+.resume-preview-dark .missing {
+  background: #991b1b !important;
+  color: white !important;
+  border-radius: 2px !important;
+}

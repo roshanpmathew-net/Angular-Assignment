@@ -1,0 +1,73 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+  <div
+    class="bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-xs flex flex-col items-center justify-center transition-all duration-300 hover:shadow-sm"
+  >
+    <div class="relative w-28 h-28 flex items-center justify-center">
+      <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" class="stroke-zinc-100 dark:stroke-zinc-800" stroke-width="7" fill="transparent" />
+        <circle
+          cx="50"
+          cy="50"
+          r="40"
+          stroke="#6366f1"
+          stroke-width="7"
+          fill="transparent"
+          stroke-dasharray="251.2"
+          [attr.stroke-dashoffset]="251.2 - (251.2 * matchScore) / 100"
+          stroke-linecap="round"
+        />
+      </svg>
+      <span class="absolute text-2xl font-black text-zinc-900 dark:text-white tracking-tight"
+        >{{ matchScore }}%</span
+      >
+    </div>
+    <p class="text-sm font-bold text-zinc-800 dark:text-zinc-200 mt-4 text-center tracking-tight">Good Match</p>
+    <p class="text-xs text-zinc-400 dark:text-zinc-500 mt-0.5 text-center font-medium">Ready for application</p>
+  </div>
+
+  <div class="md:col-span-2 grid grid-cols-2 gap-4">
+    <div
+      class="bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-5 shadow-xs flex flex-col justify-between transition-all duration-300 hover:shadow-sm"
+    >
+      <div>
+        <p class="text-[11px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">Skills Matched</p>
+        <p class="text-3xl font-black text-zinc-900 dark:text-white mt-1 tracking-tight">{{ skillsMatched }}</p>
+      </div>
+      <div class="w-full bg-zinc-100 dark:bg-zinc-800 rounded-full h-1.5 mt-4 overflow-hidden">
+        <div
+          class="bg-indigo-600 h-full rounded-full transition-all duration-500"
+          style="width: 70%"
+        ></div>
+      </div>
+    </div>
+
+    <div
+      class="bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-5 shadow-xs flex flex-col justify-between transition-all duration-300 hover:shadow-sm"
+    >
+      <div>
+        <p class="text-[11px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">Skills Missing</p>
+        <p class="text-3xl font-black text-zinc-900 dark:text-white mt-1 tracking-tight">{{ skillsMissing }}</p>
+      </div>
+      <div class="w-full bg-zinc-100 dark:bg-zinc-800 rounded-full h-1.5 mt-4 overflow-hidden">
+        <div
+          class="bg-rose-500 h-full rounded-full transition-all duration-500"
+          style="width: 30%"
+        ></div>
+      </div>
+    </div>
+
+    <div
+      class="bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-5 shadow-xs flex flex-col justify-center transition-all duration-300 hover:shadow-sm"
+    >
+      <p class="text-[11px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">Keyword Match</p>
+      <p class="text-2xl font-black text-zinc-900 dark:text-white mt-1 tracking-tight">{{ keywordMatchPct }}%</p>
+    </div>
+
+    <div
+      class="bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-5 shadow-xs flex flex-col justify-center transition-all duration-300 hover:shadow-sm"
+    >
+      <p class="text-[11px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">Readability</p>
+      <p class="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1 tracking-tight">{{ readability }}</p>
+    </div>
+  </div>
+</div>

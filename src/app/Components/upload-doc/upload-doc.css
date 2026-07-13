@@ -1,0 +1,5 @@
+@reference "tailwindcss";
+
+.upload-doc-header {
+  @apply flex flex-col items-center justify-center gap-5  p-3; 
+}

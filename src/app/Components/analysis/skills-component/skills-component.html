@@ -1,0 +1,139 @@
+<div class="space-y-6">
+  <div
+    class="bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-xs space-y-5 transition-all duration-300 hover:shadow-sm"
+  >
+    <h2 class="text-lg font-extrabold text-zinc-900 dark:text-white tracking-tight">Match Analysis</h2>
+
+    <div class="space-y-3">
+      <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+        <svg lucideCheckCircle class="w-4.5 h-4.5 stroke-2"></svg>
+        <span class="text-sm font-bold text-zinc-800 dark:text-zinc-200 tracking-tight">Matched Keywords</span>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <span
+          *ngFor="let keyword of matchedKeywords"
+          class="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/40 dark:border-emerald-800/30 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide"
+        >
+          {{ keyword }}
+        </span>
+      </div>
+    </div>
+
+    <div class="space-y-3">
+      <div class="flex items-center gap-2 text-rose-500 dark:text-rose-450">
+        <svg lucideAlertCircle class="w-4.5 h-4.5 stroke-2"></svg>
+        <span class="text-sm font-bold text-zinc-800 dark:text-zinc-200 tracking-tight">Missing Skills</span>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <span
+          *ngFor="let skill of missingSkills"
+          class="bg-rose-50/70 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200/40 dark:border-rose-800/30 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide"
+        >
+          {{ skill }}
+        </span>
+      </div>
+    </div>
+    <div class="space-y-3">
+      <div class="flex items-center gap-2 text-yellow-500 dark:text-yellow-450">
+        <svg lucideAlertCircle class="w-4.5 h-4.5 stroke-2"></svg>
+        <span class="text-sm font-bold text-zinc-800 dark:text-zinc-200 tracking-tight">Extra Skills</span>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <span
+          *ngFor="let skill of extraSkills"
+          class="bg-yellow-50/70 dark:bg-yellow-950/40 text-yellow-700 dark:text-yellow-400 border border-yellow-200/40 dark:border-yellow-800/30 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide"
+        >
+          {{ skill }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div
+      class="bg-white dark:bg-zinc-900 max-h-[70vh] border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-xs flex flex-col gap-5 transition-all duration-300 hover:shadow-sm overflow-auto"
+    >
+      <h2 class="text-lg font-extrabold text-zinc-900 dark:text-white tracking-tight">Improvement Suggestions</h2>
+      <div class="space-y-5">
+        <div *ngFor="let item of suggestions; let i = index" class="flex gap-4">
+          <div
+            class="shrink-0 w-6.5 h-6.5 rounded-full bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-400 flex items-center justify-center text-xs font-black mt-0.5 shadow-2xs border border-violet-100/50 dark:border-violet-900/30"
+          >
+            {{ i + 1 }}
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center gap-2.5">
+              <span class="font-bold text-zinc-800 dark:text-zinc-200 text-sm tracking-tight leading-none">{{
+                item.title
+              }}</span>
+              <span
+                [ngClass]="{
+                  'bg-rose-100/70 dark:bg-rose-950/40 text-rose-700 dark:text-rose-450 border border-rose-200/30 dark:border-rose-900/30': item.level === 'HIGH',
+                  'bg-indigo-100/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border border-indigo-200/30 dark:border-indigo-900/30':
+                    item.level === 'MEDIUM',
+                }"
+                class="text-[9px] font-extrabold px-2 py-0.5 rounded tracking-widest uppercase"
+              >
+                {{ item.level }}
+              </span>
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed font-medium">{{ item.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-5">
+      <div
+        class="bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-5.5 shadow-xs space-y-4 transition-all duration-300 hover:shadow-sm"
+      >
+        <h2 class="text-xs font-black text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">Section Status</h2>
+        <div class="space-y-3.5">
+          <div
+            *ngFor="let item of sectionStatus"
+            class="flex items-center justify-between pb-2.5 border-b border-zinc-100/70 dark:border-zinc-800/70 last:border-0 last:pb-0"
+          >
+            <span class="text-xs font-bold text-zinc-600 dark:text-zinc-400 tracking-tight">{{ item.name }}</span>
+            <svg
+              *ngIf="item.status === 'pass'"
+              lucideCheck
+              class="w-4.5 h-4.5 text-emerald-600 stroke-2"
+            ></svg>
+            <svg
+              *ngIf="item.status === 'fail'"
+              lucideAlertCircle
+              class="w-4.5 h-4.5 text-rose-500 stroke-2"
+            ></svg>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-5.5 shadow-xs space-y-4 transition-all duration-300 hover:shadow-sm"
+      >
+        <h2 class="text-xs font-black text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">
+          Compatibility Checklist
+        </h2>
+        <div class="space-y-3.5">
+          <div
+            *ngFor="let item of compatibilityChecklist"
+            class="flex items-center justify-between pb-2.5 border-b border-zinc-100/70 dark:border-zinc-800/70 last:border-0 last:pb-0"
+          >
+            <span class="text-xs font-bold text-zinc-600 dark:text-zinc-400 tracking-tight">{{ item.name }}</span>
+            <span
+              [ngClass]="{
+                'bg-emerald-100/60 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-400 border border-emerald-200/30 dark:border-emerald-800/30':
+                  item.status === 'pass',
+                'bg-amber-100/60 dark:bg-amber-950/40 text-amber-800 dark:text-amber-400 border border-amber-200/30 dark:border-amber-900/30':
+                  item.status === 'warning',
+              }"
+              class="text-[9px] font-extrabold px-2.5 py-0.5 rounded uppercase tracking-wider"
+            >
+              {{ item.status === 'pass' ? 'Pass' : 'Warning' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

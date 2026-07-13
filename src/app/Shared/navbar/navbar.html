@@ -1,0 +1,35 @@
+<div class="navbar">
+  <div class="navbar-left">
+    <div class="logo">Talent<span class="text-gray-600 dark:text-white">IQ</span></div>
+
+    <ul class="nav-links">
+      <li class="group nav-item">
+        <a class="nav-link" [routerLink]="['dashboard']" routerLinkActive="nav-item-active">
+          Dashboard
+        </a>
+      </li>
+      <li class="group nav-item">
+        <a class="nav-link" [routerLink]="['upload-doc']" routerLinkActive="nav-item-active">
+          Upload Resume
+        </a>
+      </li>
+      <li class="group nav-item">
+        <a class="nav-link" [routerLink]="['analysis']" routerLinkActive="nav-item-active">
+          Analysis
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="navbar-right">
+    <button (click)="toggleTheme()" class="nav-icon-btn">
+      @if (themeService.isDark()) {
+        <svg lucideSun class="nav-icon"></svg>
+      } @else {
+        <svg lucideMoon class="nav-icon"></svg>
+      }
+    </button>
+    <svg lucideBell class="nav-icon"></svg>
+    <svg lucideUser class="nav-icon"></svg>
+  </div>
+</div>

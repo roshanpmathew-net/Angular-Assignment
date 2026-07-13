@@ -1,0 +1,19 @@
+<div class="bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-6 shadow-xs space-y-4 transition-all duration-300 hover:shadow-sm">
+  <h2 class="text-lg font-extrabold text-zinc-900 dark:text-white tracking-tight">Keyword Frequency</h2>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="border-b border-zinc-100 dark:border-zinc-800 text-xs font-black text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">
+          <th class="pb-3 font-bold">Keyword</th>
+          <th class="pb-3 text-right font-bold">Occurrence</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+        <tr *ngFor="let item of keywordFrequency" class="text-xs">
+          <td class="py-3.5 font-bold text-violet-700 dark:text-violet-400 tracking-tight">{{ item.word }}</td>
+          <td class="py-3.5 font-bold text-zinc-800 dark:text-zinc-200 text-right">{{ item.count }}x</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
